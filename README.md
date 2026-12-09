@@ -49,10 +49,35 @@ Verfügbarkeitsdaten: TMDB / JustWatch. Dieses Produkt nutzt die TMDB-API, ist a
 
 ## Selbst entwickeln
 
-```bash
-# vorübergehend laden: about:debugging#/runtime/this-firefox → „Temporäres Add-on laden…“ → manifest.json
-npx web-ext lint --ignore-files DATENSCHUTZ.md README.md docs
-npx web-ext build --ignore-files DATENSCHUTZ.md README.md docs
+Reines JavaScript ohne Build-Schritt – der Code im Repo ist genau der Code im Add-on.
+
+```
+manifest.json
+src/
+├── background/            Hintergrund: Netflix-ID → Länder mit Netflix-Abo
+│   ├── net.js             Begrenzung paralleler Anfragen
+│   ├── tmdb.js            TMDB-Zugriff mit deinem Schlüssel
+│   ├── wikidata.js        Netflix-ID → IMDb-ID (gebündelte Abfragen)
+│   ├── availability.js    Verfügbarkeit pro Land, mit Cache
+│   └── main.js            Einstieg: Nachrichten vom Inhaltsskript
+├── content/               auf netflix.com
+│   ├── state.js           gewähltes Land, Einstellungen, Ergebnisse
+│   ├── ui.js              kleiner DOM-Helfer
+│   ├── control.js         Länder-Dropdown neben der Suche
+│   ├── tiles.js           Kacheln markieren (Flagge / abdunkeln / ausblenden)
+│   ├── main.js            Einstieg: Einstellungen laden, auf Änderungen reagieren
+│   └── content.css
+├── shared/countries.js    Länderliste (Inhaltsskript + Einstellungen)
+└── options/               Einstellungsseite
+tests/                     Tests ohne Internet
 ```
 
-Reines JavaScript ohne Build-Schritt – der Code im Repo ist genau der Code im Add-on.
+Die Dateien werden in der Reihenfolge aus `manifest.json` geladen und teilen sich einen gemeinsamen Bereich – deshalb kommen Hilfsdateien zuerst und `main.js` zuletzt.
+
+```bash
+node tests/load-order.test.mjs   # alle Dateien laden in Manifest-Reihenfolge fehlerfrei
+npx web-ext lint                 # Mozillas Prüfung
+npx web-ext build                # Paket nach dist/ (README, Tests usw. bleiben draußen)
+```
+
+Vorübergehend laden: `about:debugging#/runtime/this-firefox` → „Temporäres Add-on laden…“ → `manifest.json`.
