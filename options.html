@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>flixCountry – Einstellungen</title>
+<style>body{font:15px/1.5 sans-serif;max-width:640px;margin:2em auto;padding:0 16px}input[type=text]{width:100%;padding:6px}label{display:block;margin:1em 0 .3em}small{color:#666}button{margin-top:1em;padding:6px 14px}#status{margin-left:1em;color:green}</style></head>
+<body>
+<h1>flixCountry – Einstellungen</h1>
+<p>Inoffizielles Add-on, nicht verbunden mit Netflix.</p>
+<label for="key">TMDB-API-Schlüssel (v3-Key oder Read-Access-Token)</label>
+<input type="text" id="key" autocomplete="off" spellcheck="false">
+<small>Kostenlos erhältlich unter themoviedb.org → Einstellungen → API. Der Schlüssel bleibt in deinem Browser (storage.sync).</small>
+<label for="country">Zweitland</label>
+<select id="country"><option value="">Aus</option></select>
+<label><input type="checkbox" id="hide"> Nicht verfügbare Titel ausblenden statt abdunkeln</label>
+<button id="save">Speichern</button><button id="clear">Cache leeren</button><span id="status"></span>
+<hr>
+<p><small>Verfügbarkeitsdaten: TMDB / JustWatch. Dieses Produkt nutzt die TMDB-API, ist aber nicht von TMDB unterstützt oder zertifiziert. Zuordnung der Titel über Wikidata (CC0).</small></p>
+<script src="countries.js"></script>
+<script src="options.js"></script>
+</body></html>

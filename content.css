@@ -1,0 +1,8 @@
+.fc-ctrl{display:inline-flex;align-items:center;gap:4px;margin:0 10px;font:13px/1.2 sans-serif;color:#fff;z-index:1000}
+.fc-ctrl.fc-fixed{position:fixed;top:12px;right:12px;background:rgba(0,0,0,.75);padding:4px 8px;border-radius:4px;z-index:2147483000}
+.fc-ctrl select{background:#141414;color:#fff;border:1px solid #777;border-radius:3px;padding:2px 4px;font-size:13px}
+.fc-ctrl a{color:#fc0;text-decoration:underline;cursor:pointer}
+.fc-flag{position:absolute;top:4px;left:4px;z-index:5;font-size:18px;line-height:1;pointer-events:none;text-shadow:0 0 3px #000}
+.fc-no{opacity:.25;filter:grayscale(1);transition:opacity .2s}
+.fc-no:hover{opacity:.8}
+.fc-hidden{display:none!important}

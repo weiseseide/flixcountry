@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "flixCountry – Zweitland-Filter für Netflix",
+  "version": "0.1.0",
+  "description": "Inoffiziell: markiert Netflix-Titel, die auch in einem zweiten Land im Abo verfügbar sind. Nicht verbunden mit Netflix.",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.netflix.com/*",
+    "https://query.wikidata.org/*",
+    "https://api.themoviedb.org/*"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.netflix.com/*"
+      ],
+      "js": [
+        "countries.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "flix-country-filter@local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "websiteContent"
+        ]
+      }
+    }
+  }
+}

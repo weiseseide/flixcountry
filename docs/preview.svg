@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" font-family="Helvetica Neue, Arial, sans-serif">
+  <!-- Beispielgrafik: neutrale Platzhalter-Kacheln, keine echten Filmbilder -->
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b4a6b"/><stop offset="1" stop-color="#1d2436"/></linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b4a3b"/><stop offset="1" stop-color="#2e1d17"/></linearGradient>
+    <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b6b5a"/><stop offset="1" stop-color="#16302a"/></linearGradient>
+    <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a3b6b"/><stop offset="1" stop-color="#25172e"/></linearGradient>
+    <!-- simple Turkey flag -->
+    <g id="tr">
+      <rect width="30" height="20" rx="2" fill="#e30a17"/>
+      <circle cx="11" cy="10" r="6" fill="#fff"/><circle cx="12.6" cy="10" r="4.8" fill="#e30a17"/>
+      <polygon points="18.5,10 20.4,9.4 21.6,7.8 21.6,9.8 23.5,10.4 21.6,11 21.6,13 20.4,11.4" fill="#fff"/>
+    </g>
+  </defs>
+  <rect width="960" height="360" fill="#141414"/>
+
+  <!-- top bar -->
+  <rect width="960" height="64" fill="#0b0b0b"/>
+  <text x="32" y="40" fill="#e5e5e5" font-size="15">Startseite</text>
+  <text x="122" y="40" fill="#e5e5e5" font-size="15">Serien</text>
+  <text x="190" y="40" fill="#e5e5e5" font-size="15">Filme</text>
+  <!-- flixCountry control -->
+  <rect x="610" y="18" width="200" height="30" rx="4" fill="#141414" stroke="#777"/>
+  <use href="#tr" x="620" y="23"/>
+  <text x="660" y="38" fill="#fff" font-size="14">Zweitland: Türkei</text>
+  <polygon points="792,30 800,30 796,36" fill="#fff"/>
+  <!-- search icon -->
+  <circle cx="840" cy="31" r="8" fill="none" stroke="#fff" stroke-width="2.2"/>
+  <line x1="846" y1="37" x2="852" y2="43" stroke="#fff" stroke-width="2.2"/>
+  <path d="M610 64 l0 18" stroke="#40bcf4" stroke-dasharray="3 3"/>
+  <text x="560" y="98" fill="#40bcf4" font-size="12">neues Dropdown neben der Suche</text>
+
+  <text x="32" y="140" fill="#fff" font-size="20" font-weight="700">Beispielreihe</text>
+
+  <!-- tile 1: available -->
+  <rect x="32" y="158" width="210" height="118" rx="6" fill="url(#g1)"/>
+  <use href="#tr" x="40" y="166"/>
+  <text x="48" y="260" fill="#fff" font-size="18" font-weight="700" opacity=".85">Beispielfilm A</text>
+  <!-- tile 2: not available -->
+  <g opacity=".25"><rect x="256" y="158" width="210" height="118" rx="6" fill="#555"/>
+  <text x="272" y="260" fill="#fff" font-size="18" font-weight="700">Beispielfilm B</text></g>
+  <!-- tile 3: available -->
+  <rect x="480" y="158" width="210" height="118" rx="6" fill="url(#g3)"/>
+  <use href="#tr" x="488" y="166"/>
+  <text x="496" y="260" fill="#fff" font-size="18" font-weight="700" opacity=".85">Beispielserie</text>
+  <!-- tile 4: not available -->
+  <g opacity=".25"><rect x="704" y="158" width="210" height="118" rx="6" fill="#555"/>
+  <text x="720" y="260" fill="#fff" font-size="18" font-weight="700">Beispielfilm C</text></g>
+
+  <text x="32" y="310" fill="#ccc" font-size="14">• Flagge = läuft auch in der Türkei auf Netflix</text>
+  <text x="32" y="334" fill="#ccc" font-size="14">• abgedunkelt = dort nicht verfügbar (wahlweise ausblenden)</text>
+  <text x="600" y="334" fill="#666" font-size="11">Beispielgrafik mit Platzhaltern – keine echten Titel.</text>
+</svg>
